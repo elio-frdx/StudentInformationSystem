@@ -1,0 +1,98 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site.Master.vb" Inherits="StudentInformationSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - SIS</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form runat="server">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/Default.aspx">SIS</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mr-auto">
+                        <!-- Public/Visitor Links -->
+                        <asp:PlaceHolder ID="phVisitor" runat="server">
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Courses.aspx">Courses</a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <!-- Student Links -->
+                        <asp:PlaceHolder ID="phStudent" runat="server">
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Enroll.aspx">Courses and Enrollment</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/StudentProfile.aspx">My Profile</a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <!-- Admin Links -->
+                        <asp:PlaceHolder ID="phAdmin" runat="server">
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/ManageStudents.aspx">Manage Students</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/ManageCourses.aspx">Manage Courses</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/ManageEnrollments.aspx">Manage Enrollments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Dashboard.aspx">Dashboard</a>
+                            </li>
+                        </asp:PlaceHolder>
+
+                        <!-- Common to all -->
+                        <li class="nav-item">
+                            <a class="nav-link" runat="server" href="~/About.aspx">About</a>
+                        </li>
+                    </ul>
+
+                    <!-- Right side login/logout -->
+                    <ul class="navbar-nav">
+                        <asp:PlaceHolder ID="phLoggedOut" runat="server">
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Login.aspx">Log in</a>
+                            </li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phLoggedIn" runat="server">
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Logout.aspx" onclick="return confirm('Are you sure you want to log out?');">Log out</a>
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <div class="container mt-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer mt-auto py-3 bg-light">
+            <div class="container text-center">
+                <span class="text-muted">&copy; <%: DateTime.Now.Year %> - SIS</span>
+            </div>
+        </footer>
+    </form>
+
+    <!-- Bootstrap scripts -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

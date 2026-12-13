@@ -1,0 +1,19 @@
+# Passwords and publishing settings: never commit these
+ConnectionStrings.config
+Smtp.config
+*.pubxml
+*.pubxml.user
+*.publishsettings
+PublishProfiles/
+ServiceDependencies/
+.env*
+
+# Visual Studio and build output
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+
+.DS_Store
